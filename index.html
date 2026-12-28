@@ -57,6 +57,63 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{backgr
 .mempty{text-align:center;color:var(--m);padding:90px 20px;border:1px dashed #222;border-radius:20px;animation:rise .5s both}.mempty svg{opacity:.5;margin-bottom:12px}
 #form form{display:flex;flex-direction:column;gap:12px}#form input,#form textarea,#form select{background:#000;color:#fff;border:1px solid #2a2a2a;border-radius:10px;padding:12px;font:inherit;height:auto;outline:none}#form input:focus,#form textarea:focus,#form select:focus{border-color:var(--o)}#form textarea{min-height:160px;resize:vertical}
 #side button:focus{outline:none}@media(hover:none){#side button span{display:none}}
+
+.ai-wrap{width:min(920px,92%);margin:auto;padding:32px 0 40px;display:flex;flex-direction:column;height:100dvh;max-height:100dvh}
+.ai-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ai-top h2{font-size:26px;margin:0;letter-spacing:-.8px}
+.ai-st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--m)}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#444;transition:background .3s,box-shadow .3s}
+.ai-dot.busy{background:#fff;animation:pulse 1.1s ease-in-out infinite}
+.ai-dot.ok{background:#fff;box-shadow:0 0 10px #fff8}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.ai-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:#050505;border:1px solid #1d1d1d;border-radius:16px;margin-bottom:12px}
+.ai-ctrl select{background:#000;color:#fff;border:1px solid #2a2a2a;border-radius:10px;padding:8px 12px;font:14px inherit;outline:none;cursor:pointer;max-width:100%}
+.ai-ctrl select:focus{border-color:#fff}
+.ai-btn{border:1px solid #2a2a2a;background:#0a0a0a;color:#ccc;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:600;gap:6px}
+.ai-btn:hover{border-color:#555;color:#fff}
+.ai-btn.on{background:#fff;color:#000;border-color:#fff}
+.ai-btn.on:hover{background:#e5e5e5;color:#000}
+.ai-btn:disabled{opacity:.4;cursor:not-allowed}
+.ai-lvl{display:flex;background:#000;border:1px solid #2a2a2a;border-radius:10px;padding:2px;gap:2px;overflow:hidden;max-width:0;opacity:0;padding:0;border-width:0;pointer-events:none;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,padding .25s}
+.ai-lvl.show{max-width:280px;opacity:1;padding:2px;border-width:1px;pointer-events:auto}
+.ai-lvl button{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;color:#999;white-space:nowrap}
+.ai-lvl button.on{background:#fff;color:#000}
+.ai-prog{height:0;overflow:hidden;opacity:0;transition:height .3s,opacity .3s,margin .3s}
+.ai-prog.show{height:38px;opacity:1;margin-bottom:10px}
+.ai-pbar{height:4px;background:#1a1a1a;border-radius:4px;overflow:hidden;margin-top:6px}
+.ai-pbar i{display:block;height:100%;width:0;background:#fff;border-radius:4px;transition:width .25s ease}
+.ai-ptxt{font-size:12px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-chat{flex:1;min-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:8px 2px 14px;scroll-behavior:smooth}
+.ai-empty{margin:auto;text-align:center;color:var(--m);max-width:460px;padding:28px 16px;animation:rise .5s both}
+.ai-empty p{margin:10px 0 18px;font-size:14px;line-height:1.5}
+.ai-sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ai-sug button{border:1px solid #222;background:#050505;color:#ccc;padding:8px 12px;border-radius:10px;font-size:13px}
+.ai-sug button:hover{border-color:#fff;color:#fff;transform:translateY(-1px)}
+.ai-msg{max-width:86%;padding:13px 16px;border-radius:16px;line-height:1.55;font-size:15px;word-break:break-word;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.ai-msg.u{align-self:flex-end;background:#151515;border:1px solid #2d2d2d;color:#fff;border-bottom-right-radius:4px}
+.ai-msg.a{align-self:flex-start;background:#050505;border:1px solid #1d1d1d;color:#ececec;border-bottom-left-radius:4px;width:min(100%,760px)}
+.ai-msg pre{background:#000;border:1px solid #222;border-radius:10px;padding:12px;overflow-x:auto;margin:10px 0;position:relative;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.ai-msg code{background:#141414;padding:2px 5px;border-radius:5px;font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
+.ai-msg pre code{background:none;padding:0}
+.ai-cp{position:absolute;top:8px;right:8px;background:#141414;border:1px solid #2a2a2a;color:#ccc;padding:4px 8px;border-radius:7px;font:11px inherit}
+.ai-cp:hover{background:#fff;color:#000}
+.ai-th{margin:0 0 10px;border:1px solid #222;border-radius:10px;background:#000;overflow:hidden}
+.ai-th summary{padding:8px 12px;font-size:12px;color:#999;cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;gap:6px}
+.ai-th summary::-webkit-details-marker{display:none}
+.ai-th summary::before{content:'▸';transition:transform .25s;display:inline-block}
+.ai-th[open] summary::before{transform:rotate(90deg)}
+.ai-th-b{padding:0 12px 10px;font-size:13px;color:#888;white-space:pre-wrap;border-top:1px solid #161616;padding-top:8px}
+.ai-srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid #191919}
+.ai-srcs a{font-size:12px;color:#bbb;background:#0d0d0d;border:1px solid #262626;border-radius:8px;padding:4px 9px}
+.ai-srcs a:hover{border-color:#fff;color:#fff}
+.ai-bar{display:flex;gap:8px;align-items:flex-end;background:#050505;border:1px solid #262626;border-radius:16px;padding:8px 10px;transition:border-color .25s}
+.ai-bar:focus-within{border-color:#fff}
+.ai-bar textarea{flex:1;background:none;border:0;color:#fff;font:15px/1.45 inherit;resize:none;outline:none;max-height:140px;min-height:24px;padding:6px 4px}
+.ai-send{background:#fff;color:#000;border-radius:11px;width:40px;height:40px;justify-content:center;flex:none}
+.ai-send:hover{background:#ddd;color:#000}
+.ai-send:disabled{opacity:.35}
+@media(max-width:660px){#side{width:52px;padding:14px 6px}#side button{padding:0;justify-content:center}.ai-wrap{width:92%;padding:16px 0 20px}.ai-msg{max-width:95%}.ai-ctrl{padding:10px;gap:6px}}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style></head><body><header><div class="wrap"><a class="brand" href="./">dowgew</a><nav><button aria-pressed="true" class="on" data-i="grid">Каталог</button><button aria-pressed="false" data-i="star">Избранное</button><button aria-pressed="false" data-i="clock">Недавние</button></nav></div></header>
 <div class="wrap src"><button type="button">Codex <small>144</small></button><button type="button">Claude <small>130</small></button><button type="button">Gemini <small>85</small></button><button type="button">ChatGPT <small>59</small></button><button type="button">Antigravity <small>30</small></button></div><p class="wrap" id="note" hidden>С 18 июня 2026 Gemini CLI не работает с бесплатными, AI Pro и AI Ultra аккаунтами: Google перевела их на Antigravity CLI. По платному API-ключу и корпоративной лицензии CLI работает.</p><section><div class="wrap"><h1>Команды Codex<span>_</span></h1><p>144 команды для приложения и терминала</p>
@@ -95,7 +152,7 @@ all('.filters button').forEach((b,i)=>b.onclick=()=>{cat=0;f=i;render()})
 all('.views button').forEach((b,i)=>b.onclick=()=>{list=!!i;save('view',list?[1]:[]);render()})
 all('.quick button').forEach(b=>b.onclick=()=>{reset();s.value=b.textContent;render();s.focus()})
 s.oninput=render
-document.onkeydown=e=>{if(modal.open)return;if(e.key==='/'&&document.activeElement!==s){e.preventDefault();s.focus()}if(e.key==='Escape'){s.value='';render();s.blur()}}
+document.onkeydown=e=>{if(modal.open)return;if(e.key==='/'&&document.activeElement!==s&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&document.querySelector('#v-cmds.on')){e.preventDefault();s.focus()}if(e.key==='Escape'){s.value='';render();s.blur()}}
 $('#more').onclick=()=>{body.innerHTML='<h2>Категории</h2>'+names.map((t,i)=>'<button class="cat">'+t+'<small>'+(i?data.filter(a=>a[2]===i).length:data.filter(a=>!a[3]).length)+'</small></button>').join('');all('.cat').forEach((b,i)=>b.onclick=()=>{cat=i;f=0;mode=0;s.value='';modal.close();render()});if(!modal.open)modal.showModal()}
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
@@ -192,9 +249,39 @@ $('#txt').onclick=e=>{
  e.currentTarget.href=url
  setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-</script><div id="side" role="navigation" aria-label="Разделы"><button data-v="cmds" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Команды</span></button><button data-v="calc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></svg><span>Калькулятор</span></button><button data-v="mine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/><path d="M19 3v4M17 5h4"/></svg><span>Мои промпты</span></button></div>
+</script><div id="side" role="navigation" aria-label="Разделы"><button data-v="cmds" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Команды</span></button><button data-v="calc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></svg><span>Калькулятор</span></button><button data-v="mine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/><path d="M19 3v4M17 5h4"/></svg><span>Мои промпты</span></button><button data-v="ai" aria-label="ИИ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a9 9 0 1 1 18 0z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg><span>ИИ</span></button></div>
 <div id="v-calc" class="view"><div class="pane"><h2>Калькулятор</h2><p class="sub">Работает и с клавиатуры</p><div class="calc"><div class="scr"><div class="ex" id="cex"></div><div class="rs" id="crs">0</div></div><div class="keys" id="ckeys"></div></div></div></div>
 <div id="v-mine" class="view"><div class="pane"><div class="mhead"><div><h2>Мои промпты</h2><p class="sub">Джейлбрейки, скиллы и промпты — всё хранится только в твоём браузере</p></div><button class="add" id="madd">+ Добавить</button></div><div class="chips" id="mchips"></div><div class="mgrid" id="mgrid"></div></div></div>
+
+<div id="v-ai" class="view"><div class="ai-wrap">
+  <div class="ai-top">
+    <div><h2>Локальный ИИ</h2></div>
+    <div class="ai-st"><span class="ai-dot" id="ai-dot"></span><span id="ai-st-t">Модель не загружена</span><button class="ai-btn" id="ai-clr" type="button" style="padding:5px 10px;font-size:12px">Очистить</button></div>
+  </div>
+  <div class="ai-ctrl">
+    <select id="ai-model" aria-label="Выбор модели">
+      <option value="qwen-0.8b">Qwen 3.5 · 0.8B (быстрая)</option>
+      <option value="qwen-2b" selected>Qwen 3.5 · 2B (баланс)</option>
+      <option value="qwen-4b">Qwen 3.5 · 4B (умнее, ПК)</option>
+      <option value="llama-1b">Llama 3.2 · 1B (быстрая)</option>
+      <option value="llama-3b">Llama 3.2 · 3B (умнее)</option>
+    </select>
+    <button class="ai-btn" id="ai-load" type="button">Загрузить</button>
+    <button class="ai-btn" id="ai-think" type="button" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A5.5 5.5 0 0 0 4 7.5c0 2 1 3.7 2.5 4.7V15a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2.8A5.5 5.5 0 0 0 14.5 2z"/><path d="M9 21h6"/></svg>Рассуждение</button>
+    <div class="ai-lvl" id="ai-lvl" role="group" aria-label="Глубина рассуждения">
+      <button type="button" data-l="low">Низкая</button>
+      <button type="button" data-l="med" class="on">Средняя</button>
+      <button type="button" data-l="high">Высокая</button>
+    </div>
+    <button class="ai-btn" id="ai-search" type="button" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Поиск</button>
+  </div>
+  <div class="ai-prog" id="ai-prog"><div class="ai-ptxt" id="ai-ptxt">Подготовка...</div><div class="ai-pbar"><i id="ai-pfill"></i></div></div>
+  <div class="ai-chat" id="ai-chat"></div>
+  <div class="ai-bar">
+    <textarea id="ai-in" rows="1" placeholder="Напиши сообщение..."></textarea>
+    <button class="ai-send" id="ai-send" type="button" aria-label="Отправить"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </div>
+</div></div>
 <dialog id="form"><form><h2 style="margin:0">Новая запись</h2><select name="t"><option>Промпт</option><option>Джейлбрейк</option><option>Скилл</option></select><input name="n" placeholder="Название" required maxlength="80"><textarea name="x" placeholder="Вставь текст сюда..." required></textarea><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" id="fcancel" style="padding:10px 16px;border:1px solid #2a2a2a;border-radius:10px">Отмена</button><button class="add">Сохранить</button></div></form></dialog>
 <script>
 (function(){
@@ -241,5 +328,259 @@ q('#mgrid').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;
 const fm=q('#form');q('#madd').onclick=()=>fm.showModal();q('#fcancel').onclick=()=>fm.close()
 q('form',fm).onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);items.unshift({id:Date.now(),t:d.get('t'),n:d.get('n'),x:d.get('x')});sv();e.target.reset();fm.close();flt='Все';draw()}
 draw()
+})()
+</script><script type="module">
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
+const chat=$('#ai-chat'),inp=$('#ai-in'),sendBtn=$('#ai-send'),modSel=$('#ai-model'),loadBtn=$('#ai-load')
+const thinkBtn=$('#ai-think'),lvlBox=$('#ai-lvl'),searchBtn=$('#ai-search'),clrBtn=$('#ai-clr')
+const dot=$('#ai-dot'),stTxt=$('#ai-st-t'),prog=$('#ai-prog'),ptxt=$('#ai-ptxt'),pfill=$('#ai-pfill')
+
+let webllm=null,engine=null,loadedKey=null,loadedId=null,busy=false,abortGen=false
+let thinkOn=false,thinkLvl='med',searchOn=false,history=[]
+
+const PREFS={
+ 'qwen-0.8b':['Qwen3.5-0.8B','Qwen3-0.6B','Qwen2.5-0.5B'],
+ 'qwen-2b':['Qwen3.5-2B','Qwen3-1.7B','Qwen2.5-1.5B'],
+ 'qwen-4b':['Qwen3.5-4B','Qwen3-4B','Qwen2.5-3B'],
+ 'llama-1b':['Llama-3.2-1B-Instruct'],
+ 'llama-3b':['Llama-3.2-3B-Instruct']
+}
+
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function setStatus(txt,cls=''){stTxt.textContent=txt;dot.className='ai-dot'+(cls?' '+cls:'')}
+
+function renderEmpty(){
+ chat.innerHTML=`<div class="ai-empty">
+  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a9 9 0 1 1 18 0z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+  <p>Локальный чат прямо в браузере (WebGPU). Веса скачиваются один раз в кэш, ключи не нужны.</p>
+  <div class="ai-sug">
+    <button type="button">Напиши функцию сортировки на JS</button>
+    <button type="button">Объясни разницу между let и const</button>
+    <button type="button">Что такое WebGPU?</button>
+  </div>
+ </div>`
+ $$('.ai-sug button').forEach(b=>b.onclick=()=>{inp.value=b.textContent;send()})
+}
+renderEmpty()
+
+thinkBtn.onclick=()=>{
+ thinkOn=!thinkOn
+ thinkBtn.classList.toggle('on',thinkOn)
+ thinkBtn.setAttribute('aria-pressed',thinkOn)
+ lvlBox.classList.toggle('show',thinkOn)
+}
+$$('#ai-lvl button').forEach(b=>b.onclick=()=>{
+ thinkLvl=b.dataset.l
+ $$('#ai-lvl button').forEach(x=>x.classList.toggle('on',x===b))
+})
+searchBtn.onclick=()=>{
+ searchOn=!searchOn
+ searchBtn.classList.toggle('on',searchOn)
+ searchBtn.setAttribute('aria-pressed',searchOn)
+}
+clrBtn.onclick=()=>{history=[];renderEmpty()}
+
+function fmtBody(raw){
+ let think='',ans=raw
+ const m=raw.match(/<think>([\s\S]*?)(?:<\/think>|$)/i)
+ if(m){
+  think=m[1].trim()
+  ans=raw.replace(/<think>[\s\S]*?(?:<\/think>|$)/i,'').trim()
+ }
+ const parts=ans.split(/(```[\s\S]*?```)/g).map(seg=>{
+  if(seg.startsWith('```')&&seg.endsWith('```')){
+   const inner=seg.slice(3,-3).replace(/^[a-zA-Z0-9_+-]*\n/,'')
+   return `<pre><button class="ai-cp" type="button">Копировать</button><code>${esc(inner)}</code></pre>`
+  }
+  return esc(seg)
+   .replace(/`([^`\n]+)`/g,'<code>$1</code>')
+   .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+   .replace(/\n/g,'<br>')
+ }).join('')
+ const thHtml=think?`<details class="ai-th"${!ans?' open':''}><summary>Рассуждение</summary><div class="ai-th-b">${esc(think)}</div></details>`:''
+ return thHtml+(parts||(think?'':'<span style="opacity:.5">...</span>'))
+}
+
+chat.onclick=e=>{
+ const b=e.target.closest('.ai-cp');if(!b)return
+ const code=b.nextElementSibling?.textContent||''
+ navigator.clipboard?.writeText(code)
+ b.textContent='Скопировано ✓'
+ setTimeout(()=>b.textContent='Копировать',1200)
+}
+
+async function resolveModelId(key){
+ const hasF16=await (async()=>{try{const ad=await navigator.gpu?.requestAdapter();return !!ad?.features?.has('shader-f16')}catch{return false}})()
+ const list=(webllm.prebuiltAppConfig?.model_list||[]).map(m=>m.model_id)
+ const qPref=hasF16?['q4f16_1','q4f32_1']:['q4f32_1','q4f16_1']
+ for(const base of (PREFS[key]||[])){
+  for(const q of qPref){
+   const exact=list.find(id=>id.startsWith(base)&&id.includes(q)&&!id.endsWith('-1k'))
+   if(exact)return exact
+  }
+  const any=list.find(id=>id.startsWith(base))
+  if(any)return any
+ }
+ return list.find(id=>id.includes('Qwen')||id.includes('Llama'))||list[0]
+}
+
+async function ensureModel(){
+ const key=modSel.value
+ if(engine&&loadedKey===key)return true
+ if(!navigator.gpu){
+  setStatus('Нет WebGPU в браузере')
+  addMsg('a','Твой браузер не поддерживает WebGPU — локальные модели здесь не запустятся. Открой сайт в Chrome/Edge на ПК или в Safari 26+.')
+  return false
+ }
+ busy=true;loadBtn.disabled=true;sendBtn.disabled=true
+ prog.classList.add('show');pfill.style.width='4%'
+ setStatus('Загрузка движка...','busy')
+ try{
+  if(!webllm){
+   ptxt.textContent='Загрузка WebLLM...'
+   webllm=await import('https://esm.run/@mlc-ai/web-llm')
+  }
+  const mid=await resolveModelId(key)
+  if(!mid)throw new Error('Модель не найдена в конфигурации WebLLM')
+  ptxt.textContent='Загрузка '+mid+'...'
+  if(engine){try{await engine.unload()}catch{}}
+  engine=await webllm.CreateMLCEngine(mid,{
+   initProgressCallback:p=>{
+    const pct=Math.max(2,Math.round((p.progress||0)*100))
+    pfill.style.width=pct+'%'
+    ptxt.textContent=p.text||('Загрузка '+pct+'%')
+    setStatus('Загрузка '+pct+'%','busy')
+   }
+  })
+  loadedKey=key;loadedId=mid
+  setStatus(mid.split('-q4')[0]+' готова','ok')
+  prog.classList.remove('show')
+  return true
+ }catch(err){
+  console.error(err)
+  setStatus('Ошибка загрузки')
+  prog.classList.remove('show')
+  addMsg('a','Не удалось загрузить модель: '+(err?.message||err)+'\nПопробуй выбрать более лёгкую модель (Qwen 0.8B или Llama 1B).')
+  return false
+ }finally{
+  busy=false;loadBtn.disabled=false;sendBtn.disabled=false
+ }
+}
+
+loadBtn.onclick=()=>ensureModel()
+modSel.onchange=()=>{if(loadedKey&&loadedKey!==modSel.value)setStatus('Нажми «Загрузить» для новой модели')}
+
+function addMsg(role,text,srcs=[]){
+ if(chat.querySelector('.ai-empty'))chat.innerHTML=''
+ const el=document.createElement('div')
+ el.className='ai-msg '+role
+ el.innerHTML=role==='u'?esc(text).replace(/\n/g,'<br>'):fmtBody(text)
+ if(srcs.length){
+  el.insertAdjacentHTML('beforeend','<div class="ai-srcs">'+srcs.map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join('')+'</div>')
+ }
+ chat.append(el)
+ chat.scrollTop=chat.scrollHeight
+ return el
+}
+
+async function webSearch(query){
+ const srcs=[],snippets=[]
+ try{
+  const ru=await fetch('https://ru.wikipedia.org/w/api.php?action=query&list=search&srlimit=3&format=json&origin=*&srsearch='+encodeURIComponent(query)).then(r=>r.json())
+  for(const item of (ru?.query?.search||[])){
+   const clean=(item.snippet||'').replace(/<[^>]+>/g,'')
+   snippets.push(`- ${item.title}: ${clean}`)
+   srcs.push({title:item.title,url:'https://ru.wikipedia.org/wiki/'+encodeURIComponent(item.title.replace(/ /g,'_'))})
+  }
+  if(snippets.length<2){
+   const en=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch='+encodeURIComponent(query)).then(r=>r.json())
+   for(const item of (en?.query?.search||[])){
+    const clean=(item.snippet||'').replace(/<[^>]+>/g,'')
+    snippets.push(`- ${item.title}: ${clean}`)
+    srcs.push({title:item.title,url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(item.title.replace(/ /g,'_'))})
+   }
+  }
+ }catch{}
+ return {text:snippets.join('\n'),srcs}
+}
+
+function buildSystem(){
+ let sys='Ты полезный ассистент. Отвечай на русском языке, чётко и по делу.'
+ if(thinkOn){
+  const map={
+   low:'Сначала кратко подумай в 2-3 шага внутри тегов <think>...</think>, затем дай короткий точный ответ.',
+   med:'Сначала подробно разбери задачу по шагам внутри тегов <think>...</think>, проверь себя, затем дай ясный итоговый ответ.',
+   high:'Сначала проведи глубокий многошаговый анализ, рассмотри варианты и крайние случаи внутри тегов <think>...</think>, затем дай исчерпывающий итоговый ответ.'
+  }
+  sys+=' '+map[thinkLvl]
+ }else{
+  sys+=' Отвечай сразу, без лишних рассуждений и без тегов <think>.'
+ }
+ return sys
+}
+
+async function send(){
+ if(busy){abortGen=true;try{engine?.interruptGenerate?.()}catch{};return}
+ const text=inp.value.trim();if(!text)return
+ inp.value='';inp.style.height='auto'
+ addMsg('u',text)
+ const ok=await ensureModel();if(!ok)return
+ busy=true;abortGen=false
+ sendBtn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+ let srcs=[],userContent=text
+ if(searchOn){
+  setStatus('Поиск в сети...','busy')
+  const r=await webSearch(text)
+  if(r.text){
+   srcs=r.srcs
+   userContent=`Вопрос пользователя: ${text}\n\n[Результаты поиска]\n${r.text}\n\nИспользуй эти факты в ответе, если они подходят.`
+  }
+ }
+ history.push({role:'user',content:userContent})
+ if(history.length>12)history=history.slice(-12)
+ const isQwen=(loadedId||'').toLowerCase().includes('qwen')
+ const msgs=[{role:'system',content:buildSystem()},...history]
+ if(isQwen&&!thinkOn){
+  msgs[msgs.length-1]={role:'user',content:msgs[msgs.length-1].content+' /no_think'}
+ }
+ const maxTok=thinkOn?({low:512,med:1024,high:2048}[thinkLvl]):768
+ const outEl=addMsg('a','')
+ setStatus('Генерация...','busy')
+ let full=''
+ try{
+  const stream=await engine.chat.completions.create({
+   messages:msgs,
+   stream:true,
+   temperature:thinkOn?0.6:0.7,
+   max_tokens:maxTok,
+   extra_body:isQwen?{enable_thinking:thinkOn}:undefined
+  })
+  for await(const ch of stream){
+   if(abortGen)break
+   const d=ch.choices?.[0]?.delta?.content||''
+   if(d){
+    full+=d
+    outEl.innerHTML=fmtBody(full)
+    chat.scrollTop=chat.scrollHeight
+   }
+  }
+  if(srcs.length){
+   outEl.insertAdjacentHTML('beforeend','<div class="ai-srcs">'+srcs.map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join('')+'</div>')
+  }
+  history.push({role:'assistant',content:full})
+  setStatus((loadedId||'Модель').split('-q4')[0]+' готова','ok')
+ }catch(err){
+  outEl.innerHTML=fmtBody(full||('Ошибка генерации: '+(err?.message||err)))
+  setStatus('Готова','ok')
+ }finally{
+  busy=false
+  sendBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
+ }
+}
+
+sendBtn.onclick=send
+inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,140)+'px'})
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}})
 })()
 </script></body></html>
